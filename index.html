@@ -181,8 +181,8 @@ section h2 .sub { font-family: var(--f-body); font-weight: 500; font-size: .85re
 .sav-grid span:first-child { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
 .sav-grid span:last-child { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-weight: 500; overflow-wrap: anywhere; }
 .total.neg { color: var(--danger); }
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-.tabs a { text-align: center; padding: 8px; border-radius: 9px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.tabs a { text-align: center; padding: 8px 2px; font-size: clamp(.76rem, 3.3vw, .9rem); border-radius: 9px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); text-decoration: none; }
 .tabs a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
 .stats-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .stats-head h1 { margin: 0; font-family: var(--f-display); font-stretch: 112%; font-weight: 750; font-size: 1.35rem; }
@@ -205,13 +205,63 @@ section h2 .sub { font-family: var(--f-body); font-weight: 500; font-size: .85re
 .tbl-wrap th, .tbl-wrap td { padding: 7px 6px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl-wrap th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .tbl-wrap th:first-child, .tbl-wrap td:first-child { text-align: left; }
+/* Gastongos: shared expenses, Splitwise style */
+.split-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bal-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; align-items: baseline; padding: 10px 0; border-top: 1px dashed var(--line); }
+.bal-row:first-child { border-top: 0; padding-top: 2px; }
+.bal-row .nm { font-weight: 600; overflow-wrap: anywhere; }
+.bal-row .sb { font-size: .82rem; color: var(--muted); grid-column: 1; }
+.bal-row .v { font-family: var(--f-mono); font-weight: 600; font-variant-numeric: tabular-nums; grid-row: 1; grid-column: 2; }
+.v.pos, .lent { color: var(--accent); }
+.v.neg, .borrow { color: var(--warn); }
+.v.zero { color: var(--muted); }
+.div-bar { grid-column: 1 / -1; position: relative; height: 10px; background: var(--bg); border-radius: 99px; margin-top: 4px; }
+.div-bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--muted); opacity: .5; }
+.div-bar i { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
+.div-bar i.pos { left: 50%; background: var(--s1); }
+.div-bar i.neg { right: 50%; background: var(--warn); }
+.mv-day { padding: 10px 2px 4px; font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+.mv-day:first-child { padding-top: 4px; }
+.entry .amt .lbl { font-size: .74rem; font-family: var(--f-body); font-weight: 500; }
+.ask { border-top: 1px dashed var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.ask p { margin: 0; font-weight: 600; }
+.result.even { color: var(--muted); }
+.par-head { display: flex; flex-direction: column; gap: 2px; }
+.par-head h1 { margin: 0; font-family: var(--f-display); font-stretch: 112%; font-weight: 750; font-size: 1.35rem; }
+.big-result { font-family: var(--f-display); font-weight: 700; font-stretch: 85%; font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+.big-result.owed { color: var(--accent); } .big-result.owe { color: var(--warn); } .big-result.even { color: var(--muted); }
+.duo { display: flex; flex-direction: column; gap: 10px; }
+.duo-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: .92rem; align-items: baseline; }
+.duo-row .bar { grid-column: 1 / -1; height: 8px; }
+.duo-row.me .bar > i { background: var(--s1); }
+.duo-row.her .bar > i { background: var(--s2); }
+.duo-row .who { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.duo-row .who i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.month-rows { display: flex; flex-direction: column; }
+.month-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 10px 2px; border: 0; border-top: 1px dashed var(--line); background: none; text-align: left; width: 100%; }
+.month-row:hover { background: var(--accent-soft); }
+.month-row .m { font-weight: 600; }
+.month-row .r { font-size: .84rem; color: var(--muted); grid-column: 1; }
+.month-row .state { grid-row: 1 / span 2; grid-column: 2; }
+.month-row.sel .m { color: var(--accent); }
+.code { font-family: var(--f-mono); font-size: 1.05rem; letter-spacing: .06em; background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.or { text-align: center; color: var(--muted); font-size: .85rem; }
+.steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; }
+.steps code { font-family: var(--f-mono); font-size: .85em; background: var(--bg); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.par-intro { margin: 0; color: var(--muted); font-size: .92rem; }
+.acct { font-size: .86rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+.acct b { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.add-shared { width: 100%; margin-top: 10px; }
+.settle > .btn, .empty > .btn { flex: none; height: 48px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="tabs" aria-label="Secciones">
     <a href="#" id="tabMes" aria-current="page">Mes</a>
+    <a href="#gastongos" id="tabPar">Gastongos</a>
     <a href="#ingresos" id="tabIng">Ingresos</a>
     <a href="#estadisticas" id="tabStats">Estadísticas</a>
   </nav>
@@ -271,6 +321,19 @@ section h2 .sub { font-family: var(--f-body); font-weight: 500; font-size: .85re
       <div id="importConfirm" hidden></div>
     </div>
   </section>
+  </div>
+
+  <div id="viewPar" class="view" hidden>
+    <header class="par-head" id="parHead">
+      <div class="eyebrow">Gastos en común</div>
+      <h1 id="parTitle">Gastongos</h1>
+    </header>
+    <header class="month" id="parNav" hidden>
+      <button class="icon-btn" id="prevP" aria-label="Mes anterior">‹</button>
+      <h1 id="monthTitleP">Diciembre de 2026</h1>
+      <button class="icon-btn" id="nextP" aria-label="Mes siguiente">›</button>
+    </header>
+    <div id="parBody" class="view"><div class="empty"><strong>Cargando…</strong></div></div>
   </div>
 
   <div id="viewIng" class="view" hidden>
@@ -348,6 +411,13 @@ section h2 .sub { font-family: var(--f-body); font-weight: 500; font-size: .85re
       <label>Entre cuántas personas, contándote</label>
       <div class="seg parts" id="partsSeg" role="group" aria-label="Número de personas"></div>
     </div>
+    <div class="field" id="payerField" hidden>
+      <label>Quién pagó</label>
+      <div class="seg" id="payerSeg" role="group" aria-label="Quién pagó" style="margin-top:0">
+        <button type="button" id="payMe" aria-pressed="true">Pagué yo</button>
+        <button type="button" id="payHer" aria-pressed="false">Pagó ella</button>
+      </div>
+    </div>
     <button type="button" class="switch" id="repeat" role="switch" aria-checked="false">
       <span class="lbl"><span>Repetir cada mes</span><span>Se apuntará solo el mismo día de cada mes</span></span>
       <span class="track" aria-hidden="true"></span>
@@ -392,6 +462,7 @@ section h2 .sub { font-family: var(--f-body); font-weight: 500; font-size: .85re
 
 <div class="toast" id="toast" hidden></div>
 
+<script src="firebase-config.js"></script>
 <script>
 const CATS = [
   { id: "super", name: "Supermercado", h: 140 },
@@ -406,7 +477,7 @@ const CATS = [
 ];
 const catById = Object.fromEntries(CATS.map(c => [c.id, c]));
 const fmt = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const eur = cents => fmt.format(cents / 100) + " €";
+const eur = cents => fmt.format(cents / 100) + "\u00a0€";
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -417,7 +488,15 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 // My part of an expense: one equal share if shared (between `partes` people, default 2), all of it otherwise
 const partsOf = e => (Number.isInteger(e.partes) && e.partes >= 2) ? e.partes : 2;
 const shareOf = (c, p) => Math.round(c / p);
-const mine = e => e.compartido ? shareOf(e.importe, partsOf(e)) : e.importe;
+// In a shared expense the payer keeps the rounded share; with two people the other one takes
+// exactly the remainder, so both phones always agree to the cent.
+const payerShare = e => shareOf(e.importe, partsOf(e));
+const otherShare = e => partsOf(e) === 2 ? e.importe - payerShare(e) : payerShare(e);
+const mine = e => {
+  if (!e.compartido) return e.importe;
+  if (e.remote && e.pagador !== couple.uid) return otherShare(e);
+  return payerShare(e);
+};
 
 const today = new Date();
 const curYM = ym(today.getFullYear(), today.getMonth());
@@ -426,9 +505,30 @@ let db = null, gastosCol = null, recCol = null, unsub = null, loadTimer = null;
 let entries = [], rules = [], rulesLoaded = false, budget = 0, partner = "", loaded = false;
 let settlements = {};
 // sheet state
-let mode = "gasto", editing = null, selectedCat = "super", delArmed = false, repeatOn = false, sharedOn = false, partes = 2;
+let mode = "gasto", editing = null, selectedCat = "super", delArmed = false, repeatOn = false, sharedOn = false, partes = 2, payer = "yo";
+// local month entries + shared ones from the cloud are merged into `entries`
+let localMonth = [], localStats = [], remoteAll = [], remoteIds = new Set();
 
-const partnerName = () => partner || "tu compañera";
+// ---------- Couple (shared expenses in Firebase) ----------
+const FB_VER = "10.12.2";
+const FB_CONFIG = (() => {
+  try {
+    const c = (typeof firebaseConfig !== "undefined" && firebaseConfig) || window.FIREBASE_CONFIG;
+    return c && typeof c.apiKey === "string" && c.projectId && !/PEGA|TU_/i.test(c.apiKey) ? c : null;
+  } catch { return null; }
+})();
+const couple = { status: FB_CONFIG ? "loading" : "off", uid: null, email: "", displayName: "", hogar: null, miembros: [], nombres: {}, partnerUid: null, liq: {}, remoteReady: false };
+let fdb = null, fauth = null, userUnsub = null, hogarUnsubs = [];
+const coupleOn = () => couple.status === "ready";
+const partnerName = () => coupleOn() ? ((couple.partnerUid && couple.nombres[couple.partnerUid]) || "tu pareja") : (partner || "tu compañera");
+const myName = () => (coupleOn() && couple.nombres[couple.uid]) || "yo";
+function mergeEntries() {
+  const [start, end] = monthRange(view);
+  const rm = coupleOn() ? remoteAll : [];
+  entries = localMonth.concat(rm.filter(e => e.fecha >= start && e.fecha < end));
+  const from = isoDate(new Date(today.getFullYear(), today.getMonth() - 11, 1));
+  statsEntries = localStats.concat(rm.filter(e => e.fecha >= from));
+}
 
 function monthRange(v) { return [`${ym(v.y, v.m)}-01`, isoDate(new Date(v.y, v.m + 1, 1))]; }
 function isCurrentMonth(v) { return v.y === today.getFullYear() && v.m === today.getMonth(); }
@@ -436,7 +536,7 @@ function ruleDayIn(rule, y, m) { return Math.min(rule.dia, dim(y, m)); }
 function monthLabel(v) { return cap(new Date(v.y, v.m, 1).toLocaleDateString("es-ES", { month: "long", year: "numeric" })); }
 
 function render() {
-  renderStats(); renderIng(); renderBackup();
+  renderStats(); renderIng(); renderBackup(); renderPar();
   $("monthTitle").textContent = monthLabel(view);
   $("next").disabled = isCurrentMonth(view);
   const total = entries.reduce((s, e) => s + mine(e), 0);
@@ -527,18 +627,22 @@ function render() {
     items.forEach(e => day.append(entryRow(e)));
     list.append(day);
   });
+  const st = settlementFor(ym(view.y, view.m));
+  if (st && st.net < 0) list.append(settleBlock(ym(view.y, view.m)));
 }
 
 function sharedTag(e) {
   if (!e.compartido) return "";
-  return partsOf(e) === 2 ? " · a medias" : ` · entre ${partsOf(e)}`;
+  let t = partsOf(e) === 2 ? " · a medias" : ` · entre ${partsOf(e)}`;
+  if (e.remote && e.pagador !== couple.uid) t += ` · pagó ${partnerName()}`;
+  return t;
 }
 function entryRow(e) {
   const c = catById[e.categoria] || catById.otros;
   const b = document.createElement("button");
   b.className = "entry"; b.style.setProperty("--h", c.h);
   const of = e.compartido ? `<span class="of num">de ${eur(e.importe)}</span>` : "";
-  b.innerHTML = `<span class="dot"></span><span class="txt"><span>${esc(e.nota || c.name)}</span><span>${c.name}${e.recurrente ? " · fijo" : ""}${sharedTag(e)}</span></span><span class="amt num">${eur(mine(e))}${of}</span>`;
+  b.innerHTML = `<span class="dot"></span><span class="txt"><span>${esc(e.nota || c.name)}</span><span>${c.name}${e.recurrente ? " · fijo" : ""}${esc(sharedTag(e))}</span></span><span class="amt num">${eur(mine(e))}${of}</span>`;
   b.onclick = () => openSheet("gasto", e);
   return b;
 }
@@ -546,7 +650,7 @@ function entryRow(e) {
 // Shared settlement for the month on screen: you pay every shared expense,
 // your partner owes one share of each; any further shares belong to other people
 function sharedNumbers() {
-  const sh = entries.filter(e => e.compartido);
+  const sh = entries.filter(e => e.compartido && !e.remote);
   const total = sh.reduce((s, e) => s + e.importe, 0);
   const myShare = sh.reduce((s, e) => s + mine(e), 0);
   // with two people, give her exactly the remainder so cents always add up
@@ -558,9 +662,23 @@ function resultText(n) {
   return `${cap(partnerName())} te debe ${eur(n.balance)}`;
 }
 function renderShared() {
-  $("sharedSection").hidden = !db;
+  $("sharedSection").hidden = true; return; // who owes whom lives in the Gastongos tab
   $("sharedTitle").textContent = "Compartido con " + partnerName();
+  $("nameBtn").hidden = coupleOn();
   const box = $("settle");
+  if (coupleOn()) {
+    if (!loaded) { box.innerHTML = `<div class="empty">Cargando…</div>`; return; }
+    const n = coupleMonth(ym(view.y, view.m));
+    const localLeft = entries.filter(e => e.compartido && !e.remote).length;
+    const note = localLeft ? `<div class="notice">${localLeft} ${localLeft === 1 ? "gasto compartido está" : "gastos compartidos están"} solo en este móvil. Pásalos en la pestaña Gastongos.</div>` : "";
+    box.innerHTML = n.sh.length ? `
+      <div class="result ${n.net > 0 ? "owed" : n.net < 0 ? "owe" : "even"}">${esc(netText(n.net))}</div>
+      <div class="kv"><span>Pagaste tú</span><span class="num">${eur(n.paidMe)}</span></div>
+      <div class="kv"><span>Pagó ${esc(partnerName())}</span><span class="num">${eur(n.paidHer)}</span></div>
+      ${note}<a class="link" href="#gastongos">Ver el detalle en Gastongos</a>`
+      : `<div class="empty"><strong>Nada compartido este mes</strong><span>Activa «Gasto compartido» al añadir un gasto, o apúntalo desde la pestaña Gastongos.</span></div>${note}`;
+    return;
+  }
   if (box.querySelector("#nameInput")) return;
   if (!loaded) { box.innerHTML = `<div class="empty">Cargando…</div>`; return; }
   const n = sharedNumbers();
@@ -671,14 +789,15 @@ function toast(msg) {
 function subscribeMonth() {
   if (!gastosCol) return;
   if (unsub) unsub();
-  loaded = false; entries = [];
+  loaded = false; localMonth = []; mergeEntries();
   $("list").innerHTML = `<div class="empty"><strong>Cargando…</strong></div>`;
   render();
   const [start, end] = monthRange(view);
   clearTimeout(loadTimer);
   loadTimer = setTimeout(() => showNotice("No se han podido leer tus datos."), 10000);
   unsub = gastosCol.where("fecha", ">=", start).where("fecha", "<", end).onSnapshot(snap => {
-    entries = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(e => typeof e.importe === "number" && !e.omitido);
+    localMonth = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(e => typeof e.importe === "number" && !e.omitido);
+    mergeEntries();
     loaded = true;
     if (!snap.metadata.fromCache) { clearTimeout(loadTimer); showNotice(""); }
     render();
@@ -703,15 +822,23 @@ async function generateRecurring() {
       let [y, m] = r.desde.split("-").map(Number); m -= 1;
       const floor = new Date(today.getFullYear(), today.getMonth() - 11, 1);
       if (new Date(y, m, 1) < floor) { y = floor.getFullYear(); m = floor.getMonth(); }
+      if (r.compartido && !(coupleOn() ? couple.remoteReady : ["off", "signedout", "nohome"].includes(couple.status))) continue;
       while (ym(y, m) <= curYM) {
         const d = ruleDayIn(r, y, m);
         if (ym(y, m) !== curYM || today.getDate() >= d) {
-          const ref = gastosCol.doc(`rec-${r.id}-${ym(y, m)}`);
+          const id = `rec-${r.id}-${ym(y, m)}`;
+          const ref = gastosCol.doc(id);
           const snap = await ref.get();
-          if (!snap.exists) {
+          const toCloud = r.compartido && coupleOn() && couple.remoteReady;
+          if (!snap.exists && !(toCloud && remoteIds.has(id)) && !(r.compartido && remoteIds.has(id))) {
             const body = { importe: r.importe, categoria: r.categoria, nota: r.nota || "", fecha: `${ym(y, m)}-${pad(d)}`, creado: Date.now(), recurrente: r.id };
             if (r.compartido) { body.compartido = true; body.partes = partsOf(r); }
-            await ref.set(body);
+            if (toCloud) {
+              body.pagador = r.pagaPareja && couple.partnerUid ? couple.partnerUid : couple.uid;
+              body.creadoPor = couple.uid;
+              remoteIds.add(id);
+              cloudWrite(remoteGastos().doc(id).set(body));
+            } else await ref.set(body);
             created++;
           }
         }
@@ -737,7 +864,21 @@ function buildChips() {
   });
 }
 function setRepeat(on) { repeatOn = on; $("repeat").setAttribute("aria-checked", String(on)); }
-function setShared(on) { sharedOn = on; $("shared").setAttribute("aria-checked", String(on)); $("partsField").hidden = !on; updateSharedSub(); }
+function setShared(on) { sharedOn = on; $("shared").setAttribute("aria-checked", String(on)); $("partsField").hidden = !on; setPayer(payer); }
+function setPayer(p) {
+  if (p === "pareja" && !(coupleOn() && couple.partnerUid)) p = "yo";
+  payer = p;
+  $("payerField").hidden = !(sharedOn && coupleOn());
+  $("payMe").setAttribute("aria-pressed", String(p === "yo"));
+  $("payHer").setAttribute("aria-pressed", String(p === "pareja"));
+  $("payHer").textContent = "Pagó " + partnerName();
+  $("payHer").disabled = !couple.partnerUid;
+  updateSharedSub();
+}
+$("payMe").onclick = () => setPayer("yo");
+$("prevP").onclick = () => $("prev").onclick();
+$("nextP").onclick = () => $("next").onclick();
+$("payHer").onclick = () => setPayer("pareja");
 function setParts(n) {
   partes = n;
   const seg = $("partsSeg"); seg.innerHTML = "";
@@ -753,9 +894,10 @@ function setParts(n) {
 }
 function updateSharedSub() {
   const amt = parseAmount($("amount").value);
-  $("sharedSub").textContent = sharedOn && amt > 0 ? `Tu parte: ${eur(shareOf(amt, partes))}` : "Cuenta solo tu parte en tus gastos";
+  const part = !(amt > 0) ? 0 : payer === "pareja" && partes === 2 ? amt - shareOf(amt, 2) : shareOf(amt, partes);
+  $("sharedSub").textContent = sharedOn && amt > 0 ? `Tu parte: ${eur(part)}` : coupleOn() ? "Se comparte con " + partnerName() + " y cuenta solo tu parte" : "Cuenta solo tu parte en tus gastos";
 }
-function openSheet(m, item) {
+function openSheet(m, item, preset = {}) {
   mode = m; editing = item || null; delArmed = false;
   const isRule = mode === "rule";
   $("sheetTitle").textContent = isRule ? (item ? "Editar gasto fijo" : "Nuevo gasto fijo") : (item ? "Editar gasto" : "Nuevo gasto");
@@ -769,8 +911,9 @@ function openSheet(m, item) {
   $("date").value = !isRule && item ? item.fecha : defDate;
   $("repeat").hidden = isRule || !!item;
   setRepeat(false);
+  payer = item?.remote ? (item.pagador === couple.uid ? "yo" : "pareja") : item?.pagaPareja ? "pareja" : "yo";
   setParts(item && item.compartido ? partsOf(item) : 2);
-  setShared(!!(item && item.compartido));
+  setShared(!!(item && item.compartido) || !!preset.shared);
   $("ruleHint").hidden = !(isRule && item);
   $("delBtn").hidden = !item;
   $("delBtn").classList.remove("armed");
@@ -791,8 +934,40 @@ $("repeat").onclick = () => setRepeat(!repeatOn);
 $("shared").onclick = () => setShared(!sharedOn);
 $("amount").addEventListener("input", updateSharedSub);
 function withShared(body) {
-  if (sharedOn) { body.compartido = true; body.partes = partes; }
+  if (sharedOn) { body.compartido = true; body.partes = partes; if (mode === "rule" || repeatOn) { if (payer === "pareja") body.pagaPareja = true; } }
   return body;
+}
+// Save an expense on the right side: the cloud when it is shared and you are connected, this phone otherwise.
+// Moving a fixed charge leaves an "omitido" marker behind so it is not generated again.
+function cloudWrite(promise) {
+  promise.catch(err => toast(err && err.code === "permission-denied" ? "No tienes permiso para guardar en lo compartido" : "No se ha podido guardar en lo compartido"));
+}
+function remoteGastos() { return fdb.collection(`hogares/${couple.hogar}/gastos`); }
+async function removeEntry(e, side) {
+  if (side === "remote") {
+    const ref = remoteGastos().doc(e.id);
+    cloudWrite(e.recurrente ? ref.set({ omitido: true, recurrente: e.recurrente, fecha: e.fecha }) : ref.delete());
+  } else {
+    const ref = gastosCol.doc(e.id);
+    if (e.recurrente) await ref.set({ omitido: true, recurrente: e.recurrente, fecha: e.fecha }); else await ref.delete();
+  }
+}
+async function saveEntry(existing, body, toCloud) {
+  const b = { ...body }; delete b.id; delete b.remote; delete b.pagaPareja;
+  if (toCloud) {
+    b.compartido = true; b.partes = partsOf(b);
+    b.pagador = payer === "pareja" && couple.partnerUid ? couple.partnerUid : couple.uid;
+    b.creadoPor = existing?.remote ? (existing.creadoPor || couple.uid) : couple.uid;
+    const ref = existing ? remoteGastos().doc(existing.id) : remoteGastos().doc();
+    remoteIds.add(ref.id);
+    cloudWrite(ref.set(b));
+    if (existing && !existing.remote) await removeEntry(existing, "local");
+  } else {
+    delete b.pagador; delete b.creadoPor;
+    if (existing && !existing.remote) await gastosCol.doc(existing.id).set(b);
+    else if (existing) { await gastosCol.doc(existing.id).set(b); await removeEntry(existing, "remote"); }
+    else await gastosCol.add(b);
+  }
 }
 
 $("form").addEventListener("submit", async ev => {
@@ -809,13 +984,14 @@ $("form").addEventListener("submit", async ev => {
       if (editing) {
         await recCol.doc(editing.id).set(body);
         // carry the change to this month's charge if it is already written (its date stays as it is)
-        const curRef = gastosCol.doc(`rec-${editing.id}-${curYM}`);
-        const cur = await curRef.get();
-        if (cur.exists && !cur.data().omitido) {
-          const upd = { ...cur.data(), importe, categoria: selectedCat, nota };
-          delete upd.pagador;
+        const recId = `rec-${editing.id}-${curYM}`;
+        const cur = await gastosCol.doc(recId).get();
+        const remoteCur = coupleOn() ? remoteAll.find(e => e.id === recId) : null;
+        const existing = remoteCur || (cur.exists && !cur.data().omitido ? { id: recId, ...cur.data() } : null);
+        if (existing) {
+          const upd = { ...existing, importe, categoria: selectedCat, nota };
           if (sharedOn) { upd.compartido = true; upd.partes = partes; } else { delete upd.compartido; delete upd.partes; }
-          await curRef.set(upd);
+          await saveEntry(existing, upd, sharedOn && coupleOn());
         }
       } else await recCol.add(body);
       closeSheet();
@@ -833,10 +1009,11 @@ $("form").addEventListener("submit", async ev => {
     } else {
       const body = withShared({ importe, categoria: selectedCat, nota, fecha, creado: editing?.creado || Date.now() });
       if (editing?.recurrente) body.recurrente = editing.recurrente;
-      if (editing) await gastosCol.doc(editing.id).set(body);
-      else await gastosCol.add(body);
+      const toCloud = sharedOn && coupleOn();
+      await saveEntry(editing, body, toCloud);
+      const was = !!editing;
       closeSheet();
-      toast(editing ? "Gasto actualizado" : "Gasto guardado");
+      toast(was ? "Gasto actualizado" : toCloud ? "Gasto compartido guardado" : "Gasto guardado");
     }
     if (y !== view.y || m - 1 !== view.m) { view = { y, m: m - 1 }; subscribeMonth(); }
   } catch (e) {
@@ -851,11 +1028,8 @@ $("delBtn").onclick = async () => {
     if (mode === "rule") {
       await recCol.doc(editing.id).delete();
       closeSheet(); toast("Ya no se repetirá. Lo apuntado se queda.");
-    } else if (editing.recurrente) {
-      await gastosCol.doc(editing.id).set({ omitido: true, recurrente: editing.recurrente, fecha: editing.fecha });
-      closeSheet(); toast("Gasto eliminado");
     } else {
-      await gastosCol.doc(editing.id).delete();
+      await removeEntry(editing, editing.remote ? "remote" : "local");
       closeSheet(); toast("Gasto eliminado");
     }
   } catch { $("err").textContent = "No se ha podido eliminar. Inténtalo de nuevo."; }
@@ -863,7 +1037,7 @@ $("delBtn").onclick = async () => {
 $("closeBtn").onclick = closeSheet;
 $("scrim").onclick = () => { closeSheet(); closeInc(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("sheet").hidden) closeSheet(); if (!$("incSheet").hidden) closeInc(); } });
-$("addBtn").onclick = () => currentTab() === "ing" ? openInc("ing", null) : openSheet("gasto", null);
+$("addBtn").onclick = () => { const t = currentTab(); if (t === "ing") openInc("ing", null); else openSheet("gasto", null, { shared: t === "par" && coupleOn() }); };
 
 // Month nav
 $("prev").onclick = () => { view = view.m === 0 ? { y: view.y - 1, m: 11 } : { y: view.y, m: view.m - 1 }; subscribeMonth(); };
@@ -1023,17 +1197,18 @@ const eur0 = c => new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 }).f
 const monthShort = (y, m) => new Date(y, m, 1).toLocaleDateString("es-ES", { month: "short" }).replace(".", "");
 
 function currentTab() {
-  return location.hash === "#estadisticas" ? "stats" : location.hash === "#ingresos" ? "ing" : "mes";
+  return location.hash === "#estadisticas" ? "stats" : location.hash === "#ingresos" ? "ing" : (location.hash === "#gastongos" || location.hash === "#pareja") ? "par" : "mes";
 }
 function route() {
   const t = currentTab();
-  $("viewMes").hidden = t !== "mes"; $("viewIng").hidden = t !== "ing"; $("viewStats").hidden = t !== "stats";
-  [["tabMes", "mes"], ["tabIng", "ing"], ["tabStats", "stats"]].forEach(([id, k]) => {
+  $("viewMes").hidden = t !== "mes"; $("viewIng").hidden = t !== "ing"; $("viewStats").hidden = t !== "stats"; $("viewPar").hidden = t !== "par";
+  [["tabMes", "mes"], ["tabPar", "par"], ["tabIng", "ing"], ["tabStats", "stats"]].forEach(([id, k]) => {
     if (k === t) $(id).setAttribute("aria-current", "page"); else $(id).removeAttribute("aria-current");
   });
-  $("addBtn").textContent = t === "ing" ? "＋ Añadir ingreso" : "＋ Añadir gasto";
-  if (t !== "mes") ensureStats();
-  renderStats(); renderIng();
+  $("addBtn").textContent = t === "ing" ? "＋ Añadir ingreso" : t === "par" ? "＋ Añadir gasto en común" : "＋ Añadir gasto";
+  $("addBtn").hidden = t === "par" && !coupleOn();
+  if (t !== "mes" && t !== "par") ensureStats();
+  renderStats(); renderIng(); renderPar();
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -1044,7 +1219,8 @@ function ensureStats() {
   if (!gastosCol || statsUnsub) return;
   const from = new Date(today.getFullYear(), today.getMonth() - 11, 1);
   statsUnsub = gastosCol.where("fecha", ">=", isoDate(from)).onSnapshot(snap => {
-    statsEntries = snap.docs.map(d => d.data()).filter(e => typeof e.importe === "number" && !e.omitido);
+    localStats = snap.docs.map(d => d.data()).filter(e => typeof e.importe === "number" && !e.omitido);
+    mergeEntries();
     statsLoaded = true; renderStats(); renderIng();
   }, () => { statsLoaded = true; renderStats(); renderIng(); });
 }
@@ -1146,6 +1322,22 @@ function renderStats() {
   const catList = Object.entries(catTot).map(([k, v]) => [k, Math.round(v / withData.length)]).sort((a, b) => b[1] - a[1]);
   const catMax = catList.length ? catList[0][1] : 1;
 
+  // Money in common with your partner (Gastongos), month by month
+  const cm = months.map(o => {
+    const n = coupleOn() ? coupleMonth(o.key) : { paidMe: 0, paidHer: 0, total: 0, net: 0, sh: [] };
+    return { ...o, cMe: n.paidMe, cHer: n.paidHer, cTot: n.total, cNet: n.net, cCount: n.sh.length };
+  });
+  const hasCommon = cm.some(o => o.cTot > 0);
+  const commonSection = hasCommon ? `
+    <section>
+      <h2>Gasto en común por mes</h2>
+      <div class="chart">
+        <div class="legend"><span><i style="background:var(--s1)"></i>Pagó ${esc(cap(myName()))}</span><span><i style="background:var(--s2)"></i>Pagó ${esc(cap(partnerName()))}</span></div>
+        ${barChart("chCommon", cm, [{ key: "cMe", color: "var(--s1)" }, { key: "cHer", color: "var(--s2)" }], [])}
+        <div class="detail" id="detCommon"></div>
+      </div>
+    </section>` : "";
+
   body.innerHTML = `
     <div class="kpis">
       <div class="kpi"><span class="l">Media al mes</span><span class="v">${eur0(avg)}</span><span class="s">${complete.length ? `${complete.length} ${complete.length === 1 ? "mes completo" : "meses completos"}` : "solo este mes"}</span></div>
@@ -1168,6 +1360,7 @@ function renderStats() {
         <div class="detail" id="detMix"></div>
       </div>
     </section>
+    ${commonSection}
     <section>
       <h2>Media al mes por categoría</h2>
       <div class="cats">${catList.map(([id, v]) => {
@@ -1188,6 +1381,10 @@ function renderStats() {
     const go = `<button class="link" data-go="${o.key}">Ver mes</button>`;
     const label = `<span>${esc(monthLabel(o))}</span>`;
     $("detTotal").innerHTML = o.count ? `<span>${label}: <b class="num">${eur(o.total)}</b></span>${go}` : `<span>${label}: sin gastos apuntados</span>`;
+    if (hasCommon) {
+      const c = cm[statsSel ?? cm.length - 1];
+      $("detCommon").innerHTML = c.cTot ? `<span>${label}: en común <b class="num">${eur(c.cTot)}</b> · ${esc(cap(myName()))} <b class="num">${eur(c.cMe)}</b> · ${esc(cap(partnerName()))} <b class="num">${eur(c.cHer)}</b>${c.cNet ? ` · ${esc(debtText(c.cNet))}` : ""}</span>` : `<span>${label}: nada en común</span>`;
+    }
     $("detMix").innerHTML = o.count ? `<span>${label}: fijos <b class="num">${eur(o.fijos)}</b> · variables <b class="num">${eur(o.variables)}</b></span>` : `<span>${label}: sin gastos apuntados</span>`;
     body.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
       const [yy, mm] = b.dataset.go.split("-").map(Number);
@@ -1281,6 +1478,8 @@ function renderIng() {
       });
       list.append(wrap);
     }
+    const st = settlementFor(key);
+    if (st && st.net > 0) list.append(settleBlock(key));
   }
 
   renderSavChart();
@@ -1439,6 +1638,450 @@ async function generateIncome() {
   if (incGenAgain) { incGenAgain = false; generateIncome(); }
 }
 
+// ---------- Pareja: couple balance, month by month ----------
+const RULES_TEXT = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    match /usuarios/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    match /hogares/{hogar} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.miembros == [request.auth.uid];
+      allow update: if signedIn() && (
+        (request.auth.uid in resource.data.miembros
+          && request.resource.data.miembros == resource.data.miembros)
+        || (resource.data.miembros.size() == 1
+          && !(request.auth.uid in resource.data.miembros)
+          && request.resource.data.miembros == resource.data.miembros.concat([request.auth.uid])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['miembros', 'nombres']))
+      );
+      match /{coleccion}/{doc} {
+        allow read, write: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/hogares/$(hogar)).data.miembros;
+      }
+    }
+  }
+}
+`;
+
+// Month numbers from my point of view. net > 0: my partner owes me; net < 0: I owe her.
+function coupleMonth(key) {
+  const sh = remoteAll.filter(e => e.fecha.slice(0, 7) === key);
+  let paidMe = 0, paidHer = 0, owedToMe = 0, iOwe = 0, others = 0, myCons = 0, herCons = 0;
+  sh.forEach(e => {
+    const ps = payerShare(e), os = otherShare(e);
+    if (e.pagador === couple.uid) { paidMe += e.importe; owedToMe += os; others += e.importe - ps - os; myCons += ps; herCons += os; }
+    else { paidHer += e.importe; iOwe += os; myCons += os; herCons += ps; }
+  });
+  return { sh, paidMe, paidHer, total: paidMe + paidHer, net: owedToMe - iOwe, others, myCons, herCons };
+}
+function netText(net, suffix = "") {
+  const P = partnerName();
+  if (net > 0) return `${cap(P)} te debe ${eur(net)}${suffix}`;
+  if (net < 0) return `Le debes ${eur(-net)} a ${P}${suffix}`;
+  return "Estáis en paz";
+}
+const shortNet = net => net > 0 ? `Te debe ${eur(net)}` : net < 0 ? `Le debes ${eur(-net)}` : "En paz";
+const fmtCode = c => (c || "").replace(/(.{4})/g, "$1 ").trim();
+function copyText(text, okMsg) {
+  try { navigator.clipboard.writeText(text).then(() => toast(okMsg), () => toast("Mantén pulsado el texto para copiarlo")); }
+  catch { toast("Mantén pulsado el texto para copiarlo"); }
+}
+function localSharedDocs() {
+  const all = LocalDB.exportAll();
+  return Object.entries(all).filter(([k, d]) => k.startsWith("gastos/") && k.split("/").length === 2 && d && d.compartido && !d.omitido && typeof d.importe === "number")
+    .map(([k, d]) => ({ id: k.slice(7), ...d }));
+}
+function parEntryRow(e) {
+  const c = catById[e.categoria] || catById.otros;
+  const b = document.createElement("button");
+  b.className = "entry"; b.style.setProperty("--h", c.h);
+  const iPaid = e.pagador === couple.uid;
+  const payerName = iPaid ? myName() : partnerName();
+  const split = partsOf(e) === 2 ? "a medias" : `entre ${partsOf(e)}`;
+  const lent = e.importe - mine(e), borrowed = mine(e);
+  const side = iPaid
+    ? `<span class="lbl lent">prestaste</span><span class="lent">${eur(lent)}</span>`
+    : `<span class="lbl borrow">te prestó</span><span class="borrow">${eur(borrowed)}</span>`;
+  b.innerHTML = `<span class="dot"></span><span class="txt"><span>${esc(e.nota || c.name)}</span><span>${esc(cap(payerName))} pagó ${eur(e.importe)} · ${split}${e.recurrente ? " · fijo" : ""}</span></span><span class="amt num">${side}</span>`;
+  b.onclick = () => openSheet("gasto", e);
+  return b;
+}
+// A settled month, from my side: net > 0 my partner paid me, net < 0 I paid her
+function settlementFor(key) {
+  if (!coupleOn()) return null;
+  const s = couple.liq[key];
+  if (!s || !s.saldado || !s.neto) return null;
+  return { net: s.por === couple.uid ? s.neto : -s.neto, cuando: s.cuando || "" };
+}
+function settleBlock(key) {
+  const st = settlementFor(key);
+  if (!st) return null;
+  const mName = new Date(+key.slice(0, 4), +key.slice(5) - 1, 1).toLocaleDateString("es-ES", { month: "long" });
+  const P = cap(partnerName());
+  const wrap = document.createElement("div"); wrap.className = "rules"; wrap.style.marginTop = "12px";
+  wrap.innerHTML = `<div class="entry" style="--h:150"><span class="dot"></span><span class="txt"><span>${esc(st.net > 0 ? `${P} te pagó el saldo de ${mName}` : `Pagaste a ${P} el saldo de ${mName}`)}</span><span>${esc(st.cuando.split("-").reverse().join("/"))} · no suma: tu parte ya cuenta en tus gastos</span></span><span class="amt num" style="color:var(--muted)">${st.net > 0 ? "+" : "−"}${eur(Math.abs(st.net))}</span></div>`;
+  return wrap;
+}
+// Who owes whom, with names: the same sentence on both phones
+function debtText(net) {
+  const me = cap(myName()), her = cap(partnerName());
+  if (net > 0) return `${her} debe ${eur(net)} a ${me}`;
+  if (net < 0) return `${me} debe ${eur(-net)} a ${her}`;
+  return "Estáis en paz";
+}
+
+function renderPar() {
+  if ($("viewPar").hidden) return;
+  const body = $("parBody");
+  const st = couple.status;
+  $("addBtn").hidden = !coupleOn();
+  $("parHead").hidden = coupleOn(); $("parNav").hidden = !coupleOn();
+  $("monthTitleP").textContent = monthLabel(view);
+  $("nextP").disabled = isCurrentMonth(view);
+  if (st !== "ready") {
+    if (body.dataset.state === st && (st === "signedout" || st === "nohome")) return; // keep what is being typed
+    body.dataset.state = st;
+    if (st === "off") return renderParSetup(body);
+    if (st === "offline") {
+      body.innerHTML = `<div class="empty"><strong>Sin conexión</strong><span>Para cargar lo compartido la primera vez hace falta conexión. Tus gastos personales funcionan igual.</span><button class="btn" id="parRetry">Reintentar</button></div>`;
+      $("parRetry").onclick = () => location.reload();
+      return;
+    }
+    if (st === "loading") { body.innerHTML = `<div class="empty"><strong>Conectando…</strong></div>`; return; }
+    if (st === "signedout") return renderParAuth(body);
+    if (st === "nohome") return renderParHome(body);
+    return;
+  }
+  body.dataset.state = "ready";
+  const t = currentTab();
+  const P = esc(partnerName());
+  const key = ym(view.y, view.m);
+  body.innerHTML = "";
+
+  // Waiting for the partner to join
+  if (!couple.partnerUid) {
+    const inv = document.createElement("div"); inv.className = "settle";
+    inv.innerHTML = `<strong>Invita a tu pareja</strong>
+      <p class="par-intro">Que abra esta misma app, entre en Gastongos, cree su cuenta y escriba este código en «Unirme con un código».</p>
+      <div class="code">${esc(fmtCode(couple.hogar))}</div>
+      <div class="settle-actions"><button class="btn primary" id="copyCode">Copiar código</button></div>
+      <p class="par-intro">Mientras tanto ya puedes apuntar gastos compartidos.</p>`;
+    body.append(inv);
+    inv.querySelector("#copyCode").onclick = () => copyText(couple.hogar, "Código copiado");
+  }
+
+  // Local shared expenses from before connecting
+  const leftovers = localSharedDocs();
+  if (leftovers.length) {
+    const mg = document.createElement("div"); mg.className = "settle";
+    mg.innerHTML = `<strong>${leftovers.length} ${leftovers.length === 1 ? "gasto compartido guardado" : "gastos compartidos guardados"} solo en este móvil</strong>
+      <p class="par-intro">Son de antes de conectar. Pásalos a lo compartido para que cuenten en el balance (como pagados por ti).</p>
+      <div class="settle-actions"><button class="btn primary" id="migrateBtn">Pasar a lo compartido</button></div>`;
+    body.append(mg);
+    mg.querySelector("#migrateBtn").onclick = () => migrateLocalShared(leftovers);
+  }
+
+  // The month on screen: balance and settlement are month by month
+  const n = coupleMonth(key);
+  const s = couple.liq[key], done = s && s.saldado;
+  const me = esc(cap(myName()));
+  const mName = esc(new Date(view.y, view.m, 1).toLocaleDateString("es-ES", { month: "long" }));
+  const ms = document.createElement("section"); ms.className = "summary"; ms.id = "parMonth";
+  if (!n.sh.length) {
+    ms.innerHTML = `<div class="eyebrow">Saldo de ${mName}</div>
+      <div class="empty"><strong>Nada en común este mes</strong><span>Pulsa «Añadir gasto en común» y elige quién pagó. Cada uno puede apuntar los suyos desde su móvil.</span></div>`;
+  } else {
+    const netThen = s ? (s.por === couple.uid ? s.neto : -s.neto) : 0;
+    const debtor = n.net > 0 ? cap(partnerName()) : cap(myName()), creditor = n.net > 0 ? cap(myName()) : cap(partnerName());
+    ms.innerHTML = `<div class="eyebrow">Saldo de ${mName}</div>
+      <div class="big-result ${done && netThen === n.net ? "even" : n.net > 0 ? "owed" : n.net < 0 ? "owe" : "even"}">${esc(done && netThen === n.net && n.net !== 0 ? `${debtor} pagó ${eur(Math.abs(n.net))} a ${creditor}` : debtText(n.net))}</div>
+      ${done ? `<div><span class="state done">Saldado el ${esc(s.cuando.split("-").reverse().join("/"))}${netThen !== n.net ? " · ha cambiado desde entonces" : ""}</span></div>`
+        : n.net !== 0 ? `<div><span class="state wait">Pendiente de saldar</span></div>` : ""}
+      <div class="settle-actions">
+        ${n.net !== 0 || done ? `<button class="btn ${done ? "" : "primary"}" id="parSettle">${done ? "Deshacer saldado" : `Saldar ${eur(Math.abs(n.net))}`}</button>` : ""}
+        <button class="btn" id="parCopy">Copiar resumen</button>
+      </div>
+      <div class="ask" id="parAsk" hidden>
+        <p>¿${esc(debtor)} le ha pagado ${eur(Math.abs(n.net))} a ${esc(creditor)}?</p>
+        <div class="settle-actions"><button class="btn" id="askNo">Todavía no</button><button class="btn primary" id="askYes">Sí, saldar ${mName}</button></div>
+      </div>`;
+  }
+  body.prepend(ms);
+
+  // Reminder when last month is still open
+  let after = ms;
+  if (isCurrentMonth(view)) {
+    const pv = new Date(view.y, view.m - 1, 1), pk = ym(pv.getFullYear(), pv.getMonth());
+    const pn = coupleMonth(pk), psd = couple.liq[pk];
+    if (pn.net !== 0 && !(psd && psd.saldado)) {
+      const r = document.createElement("div"); r.className = "settle";
+      r.innerHTML = `<div class="kv"><span>${esc(monthLabel({ y: pv.getFullYear(), m: pv.getMonth() }))} sin saldar</span></div>
+        <div>${esc(debtText(pn.net))}</div>
+        <button class="link" id="goPrev" style="align-self:flex-start">Ver ${esc(pv.toLocaleDateString("es-ES", { month: "long" }))}</button>`;
+      ms.after(r); after = r;
+      r.querySelector("#goPrev").onclick = () => $("prev").onclick();
+    }
+  }
+
+  if (n.sh.length) {
+    const sp = document.createElement("section");
+    sp.innerHTML = `<h2>Gastos en común</h2>
+      <div class="split-kpis">
+        <div class="kpi"><span class="l">En común</span><span class="v">${eur0(n.total)}</span><span class="s">${n.sh.length} ${n.sh.length === 1 ? "gasto" : "gastos"}</span></div>
+        <div class="kpi"><span class="l">Pagó ${me}</span><span class="v">${eur0(n.paidMe)}</span><span class="s">su parte ${eur0(n.myCons)}</span></div>
+        <div class="kpi"><span class="l">Pagó ${P}</span><span class="v">${eur0(n.paidHer)}</span><span class="s">su parte ${eur0(n.herCons)}</span></div>
+      </div>`;
+    after.after(sp);
+
+    // Balances: what each one paid minus their share (shares of people outside the pair left aside)
+    const myBal = n.net, herBal = -n.net;
+    const bmax = Math.max(Math.abs(myBal), 1);
+    const balRow = (name, paid, share, bal, others = 0) => {
+      const cls = bal > 0 ? "pos" : bal < 0 ? "neg" : "zero";
+      return `<div class="bal-row"><span class="nm">${name}</span><span class="v ${cls}">${bal > 0 ? "+" : bal < 0 ? "−" : ""}${eur(Math.abs(bal))}</span>
+        <span class="sb">pagó ${eur(paid)} · su parte ${eur(share)}${others ? ` · de otras personas ${eur(others)}` : ""}</span>
+        <div class="div-bar" aria-hidden="true">${bal ? `<i class="${cls}" style="width:${(Math.abs(bal) / bmax * 50).toFixed(1)}%"></i>` : ""}</div></div>`;
+    };
+    const bl = document.createElement("section");
+    bl.innerHTML = `<h2>Saldos <span class="sub">${done ? "ya saldados" : "pagado de más o de menos"}</span></h2>
+      <div class="settle" style="gap:0">
+        ${balRow(me, n.paidMe, n.myCons, myBal, n.others)}
+        ${balRow(P, n.paidHer, n.herCons, herBal)}
+      </div>
+      ${n.others > 0 ? `<p class="par-intro" style="margin-top:8px">Las partes de otras personas (${eur(n.others)}, en gastos repartidos entre más de dos) no entran en este saldo: te las deben ellas.</p>` : ""}`;
+    sp.after(bl);
+
+    const ls = document.createElement("section");
+    ls.innerHTML = `<h2>Movimientos <span class="sub">${n.sh.length}</span></h2>`;
+    const list = document.createElement("div"); list.className = "rules";
+    let lastDay = "";
+    [...n.sh].sort((a, b) => b.fecha.localeCompare(a.fecha) || (b.creado || 0) - (a.creado || 0)).forEach(e => {
+      if (e.fecha !== lastDay) {
+        lastDay = e.fecha;
+        const h = document.createElement("div"); h.className = "mv-day";
+        h.textContent = new Date(e.fecha + "T12:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+        list.append(h);
+      }
+      list.append(parEntryRow(e));
+    });
+    ls.append(list); bl.after(ls);
+
+    ms.querySelector("#parCopy").onclick = () => copyCoupleSummary(n);
+    const settleBtn = ms.querySelector("#parSettle");
+    const ref = () => fdb.doc(`hogares/${couple.hogar}/liquidaciones/${key}`);
+    if (settleBtn) settleBtn.onclick = () => {
+      if (done) { cloudWrite(ref().delete()); toast("Marcado como pendiente"); return; }
+      ms.querySelector("#parAsk").hidden = false;
+    };
+    ms.querySelector("#askNo").onclick = () => { ms.querySelector("#parAsk").hidden = true; };
+    ms.querySelector("#askYes").onclick = () => {
+      cloudWrite(ref().set({ saldado: true, cuando: isoDate(new Date()), por: couple.uid, neto: n.net }));
+      toast(`${cap(new Date(view.y, view.m, 1).toLocaleDateString("es-ES", { month: "long" }))} saldado`);
+    };
+  }
+
+  // Account
+  const ac = document.createElement("section");
+  ac.innerHTML = `<h2>Tu cuenta</h2><div class="settle acct">
+      <span>Sesión iniciada como <b>${esc(couple.email)}</b></span>
+      ${couple.partnerUid ? `<span>Espacio compartido con <b>${P}</b>. Código: <span class="num">${esc(fmtCode(couple.hogar))}</span></span>` : ""}
+      <div class="settle-actions"><button class="btn" id="signOut">Cerrar sesión</button></div>
+    </div>`;
+  body.append(ac);
+  ac.querySelector("#signOut").onclick = () => fauth.signOut();
+}
+
+function copyCoupleSummary(n) {
+  const me = cap(myName()), her = cap(partnerName());
+  const lines = [`Gastongos · ${monthLabel(view)}`, ""];
+  [...n.sh].sort((a, b) => a.fecha.localeCompare(b.fecha)).forEach(e => {
+    const c = catById[e.categoria] || catById.otros;
+    const dd = e.fecha.slice(8) + "/" + e.fecha.slice(5, 7);
+    const p = partsOf(e);
+    lines.push(`${dd} ${e.nota || c.name}: ${eur(e.importe)} ${p === 2 ? "a medias" : `entre ${p}`} (pagó ${e.pagador === couple.uid ? me : her})`);
+  });
+  lines.push("", `Pagado por ${me}: ${eur(n.paidMe)}`, `Pagado por ${her}: ${eur(n.paidHer)}`);
+  lines.push("", debtText(n.net));
+  copyText(lines.join("\n"), "Resumen copiado");
+}
+
+async function migrateLocalShared(docs) {
+  const btn = $("migrateBtn"); if (btn) btn.disabled = true;
+  try {
+    for (const d of docs) {
+      const body = { ...d }; delete body.id;
+      body.compartido = true; body.partes = partsOf(d); body.pagador = couple.uid; body.creadoPor = couple.uid;
+      remoteIds.add(d.id);
+      cloudWrite(remoteGastos().doc(d.id).set(body));
+      await removeEntry(d, "local");
+    }
+    toast(docs.length === 1 ? "1 gasto pasado a lo compartido" : `${docs.length} gastos pasados a lo compartido`);
+  } catch { toast("No se han podido pasar todos. Inténtalo de nuevo."); }
+}
+
+function renderParSetup(body) {
+  body.innerHTML = `<div class="settle">
+      <strong>Conecta la app para compartir gastos</strong>
+      <p class="par-intro">Los gastos compartidos se guardan en una base de datos gratuita de Google (Firebase) para que los veáis los dos. Tus gastos personales e ingresos siguen solo en este móvil.</p>
+      <ol class="steps">
+        <li>Crea un proyecto en <b>console.firebase.google.com</b>.</li>
+        <li>En Authentication, activa <b>Correo electrónico/contraseña</b>.</li>
+        <li>Crea la base de datos <b>Firestore</b> (Europa, modo producción) y pega estas reglas en su pestaña Reglas.</li>
+        <li>Registra una app web y copia su configuración en un archivo <code>firebase-config.js</code> junto a esta app.</li>
+      </ol>
+      <div class="settle-actions"><button class="btn primary" id="copyRules">Copiar reglas</button></div>
+    </div>`;
+  $("copyRules").onclick = () => copyText(RULES_TEXT, "Reglas copiadas");
+}
+
+const AUTH_ERRORS = {
+  "auth/invalid-email": "Ese correo no es válido.",
+  "auth/missing-password": "Escribe la contraseña.",
+  "auth/weak-password": "La contraseña debe tener al menos 6 caracteres.",
+  "auth/email-already-in-use": "Ya hay una cuenta con ese correo. Pulsa «Ya tengo cuenta».",
+  "auth/invalid-credential": "Correo o contraseña incorrectos.",
+  "auth/wrong-password": "Correo o contraseña incorrectos.",
+  "auth/user-not-found": "No hay ninguna cuenta con ese correo.",
+  "auth/too-many-requests": "Demasiados intentos. Espera un poco y vuelve a probar.",
+  "auth/network-request-failed": "Sin conexión. Inténtalo con conexión.",
+};
+let authMode = "signup";
+function renderParAuth(body) {
+  const up = authMode === "signup";
+  body.innerHTML = `<form class="settle" id="authForm" novalidate>
+      <strong>${up ? "Crea tu cuenta" : "Entra en tu cuenta"}</strong>
+      <p class="par-intro">${up ? "Cada uno crea su cuenta desde su móvil. Luego uno crea el espacio compartido y el otro se une con un código." : "Usa el correo y la contraseña con los que te registraste."}</p>
+      <div class="field"><label for="auEmail">Correo electrónico</label><input id="auEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off"></div>
+      <div class="field"><label for="auPass">Contraseña</label><input id="auPass" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "Mínimo 6 caracteres" : ""}"></div>
+      <div class="err" id="auErr"></div>
+      <button class="btn primary" id="auGo">${up ? "Crear cuenta" : "Entrar"}</button>
+      <button type="button" class="link" id="auSwitch" style="align-self:flex-start">${up ? "Ya tengo cuenta" : "Crear una cuenta nueva"}</button>
+      ${up ? "" : `<button type="button" class="link" id="auReset" style="align-self:flex-start">He olvidado la contraseña</button>`}
+    </form>`;
+  $("auSwitch").onclick = () => { authMode = up ? "signin" : "signup"; renderParAuth(body); };
+  if (!up) $("auReset").onclick = async () => {
+    const email = $("auEmail").value.trim();
+    if (!email) { $("auErr").textContent = "Escribe tu correo y vuelve a pulsar."; return; }
+    try { await fauth.sendPasswordResetEmail(email); $("auErr").textContent = ""; toast("Te hemos enviado un correo para cambiarla"); }
+    catch (e) { $("auErr").textContent = AUTH_ERRORS[e?.code] || "No se ha podido enviar el correo."; }
+  };
+  $("authForm").onsubmit = async ev => {
+    ev.preventDefault();
+    const email = $("auEmail").value.trim(), pass = $("auPass").value;
+    $("auErr").textContent = ""; $("auGo").disabled = true;
+    try {
+      if (up) await fauth.createUserWithEmailAndPassword(email, pass);
+      else await fauth.signInWithEmailAndPassword(email, pass);
+    } catch (e) { $("auErr").textContent = AUTH_ERRORS[e?.code] || "No se ha podido entrar. Inténtalo de nuevo."; }
+    finally { if ($("auGo")) $("auGo").disabled = false; }
+  };
+}
+
+function renderParHome(body) {
+  body.innerHTML = `<div class="settle">
+      <strong>Un último paso</strong>
+      <div class="field"><label for="hoName">Tu nombre</label><input id="hoName" maxlength="30" placeholder="Como te verá tu pareja"></div>
+      <p class="par-intro">Si eres el primero, crea el espacio compartido y pásale el código a tu pareja.</p>
+      <button class="btn primary" id="hoCreate">Crear espacio compartido</button>
+      <div class="or">o</div>
+      <div class="field"><label for="hoCode">Código que te ha pasado tu pareja</label><input id="hoCode" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <button class="btn" id="hoJoin">Unirme con un código</button>
+      <div class="err" id="hoErr"></div>
+      <p class="par-intro">Sesión: ${esc(couple.email)} · <button class="link" id="hoOut">Cerrar sesión</button></p>
+    </div>`;
+  $("hoName").value = couple.displayName || "";
+  $("hoOut").onclick = () => fauth.signOut();
+  const name = () => $("hoName").value.trim();
+  $("hoCreate").onclick = async () => {
+    if (!name()) { $("hoErr").textContent = "Escribe tu nombre."; return; }
+    $("hoCreate").disabled = true; $("hoErr").textContent = "";
+    try {
+      const ref = fdb.collection("hogares").doc();
+      await ref.set({ miembros: [couple.uid], nombres: { [couple.uid]: name() }, creado: Date.now() });
+      await fdb.doc(`usuarios/${couple.uid}`).set({ hogar: ref.id, nombre: name() });
+    } catch { $("hoErr").textContent = "No se ha podido crear. Comprueba la conexión y que las reglas de Firestore estén publicadas."; $("hoCreate").disabled = false; }
+  };
+  $("hoJoin").onclick = async () => {
+    const code = $("hoCode").value.replace(/\s+/g, "");
+    if (!name()) { $("hoErr").textContent = "Escribe tu nombre."; return; }
+    if (!code) { $("hoErr").textContent = "Escribe el código."; return; }
+    $("hoJoin").disabled = true; $("hoErr").textContent = "";
+    try {
+      const ref = fdb.doc(`hogares/${code}`);
+      const snap = await ref.get({ source: "server" });
+      if (!snap.exists) throw { msg: "No hay ningún espacio con ese código. Revísalo." };
+      const d = snap.data();
+      if (!(d.miembros || []).includes(couple.uid)) {
+        if ((d.miembros || []).length >= 2) throw { msg: "Ese espacio ya tiene dos personas." };
+        await ref.update({ miembros: firebase.firestore.FieldValue.arrayUnion(couple.uid), ["nombres." + couple.uid]: name() });
+      }
+      await fdb.doc(`usuarios/${couple.uid}`).set({ hogar: code, nombre: name() });
+    } catch (e) { $("hoErr").textContent = e?.msg || "No se ha podido unir. Revisa el código y la conexión."; $("hoJoin").disabled = false; }
+  };
+}
+
+function setCouple(status) {
+  couple.status = status; mergeEntries(); render(); route_addBtn();
+  if (["off", "signedout", "nohome"].includes(status)) generateRecurring();
+}
+function route_addBtn() { if (currentTab() === "par") $("addBtn").hidden = !coupleOn(); }
+function detachHogar() { hogarUnsubs.forEach(u => { try { u(); } catch {} }); hogarUnsubs = []; remoteAll = []; remoteIds = new Set(); couple.liq = {}; couple.hogar = null; couple.remoteReady = false; couple.partnerUid = null; }
+function attachHogar(h) {
+  if (couple.hogar === h) return;
+  detachHogar();
+  couple.hogar = h;
+  hogarUnsubs.push(fdb.doc(`hogares/${h}`).onSnapshot(s => {
+    if (!s.exists) { setCouple("nohome"); return; }
+    const d = s.data();
+    couple.miembros = d.miembros || []; couple.nombres = d.nombres || {};
+    couple.partnerUid = couple.miembros.find(u => u !== couple.uid) || null;
+    if (couple.status !== "ready") setCouple("ready"); else render();
+  }, () => { detachHogar(); setCouple("nohome"); }));
+  hogarUnsubs.push(fdb.collection(`hogares/${h}/gastos`).onSnapshot(snap => {
+    remoteIds = new Set(snap.docs.map(d => d.id));
+    remoteAll = snap.docs.map(d => ({ id: d.id, ...d.data(), compartido: true, remote: true }))
+      .filter(e => !e.omitido && typeof e.importe === "number" && typeof e.fecha === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.fecha));
+    const first = !couple.remoteReady && !snap.metadata.fromCache;
+    if (first) couple.remoteReady = true;
+    mergeEntries(); render();
+    if (first) generateRecurring();
+  }, () => {}));
+  hogarUnsubs.push(fdb.collection(`hogares/${h}/liquidaciones`).onSnapshot(snap => {
+    couple.liq = Object.fromEntries(snap.docs.map(d => [d.id, d.data()])); render();
+  }, () => {}));
+}
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
+}
+async function startCouple() {
+  if (!FB_CONFIG) { setCouple("off"); return; }
+  try {
+    if (!window.firebase) for (const m of ["app", "auth", "firestore"]) await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${m}-compat.js`);
+  } catch { setCouple("offline"); return; }
+  try {
+    firebase.initializeApp(FB_CONFIG);
+    fdb = firebase.firestore();
+    try { await fdb.enablePersistence({ synchronizeTabs: true }); } catch {}
+    fauth = firebase.auth(); fauth.languageCode = "es";
+  } catch { setCouple("off"); return; }
+  fauth.onAuthStateChanged(user => {
+    if (userUnsub) { userUnsub(); userUnsub = null; }
+    detachHogar();
+    if (!user) { couple.uid = null; setCouple("signedout"); return; }
+    couple.uid = user.uid; couple.email = user.email || ""; couple.displayName = user.displayName || "";
+    setCouple("loading");
+    userUnsub = fdb.doc(`usuarios/${user.uid}`).onSnapshot(s => {
+      const h = s.exists && s.data().hogar;
+      if (s.exists && s.data().nombre) couple.displayName = s.data().nombre;
+      if (h) attachHogar(h);
+      else if (!s.metadata.fromCache) { detachHogar(); setCouple("nohome"); }
+    }, () => setCouple("nohome"));
+  });
+}
+
 render();
 (async () => {
   db = LocalDB;
@@ -1487,6 +2130,7 @@ render();
   subscribeMonth();
   route();
   render();
+  startCouple();
 })();
 </script>
 </body>
